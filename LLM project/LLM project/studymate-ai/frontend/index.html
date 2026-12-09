@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyMate AI – LLM Powered Study Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-logo">🧠</div>
+      <div>
+        <div class="brand-name">StudyMate <span>AI</span></div>
+        <div class="brand-tagline">Learn · Generate · Grow</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a class="nav-item active" data-page="dashboard"><span class="nav-icon">🏠</span><span>Dashboard</span></a>
+      <a class="nav-item" data-page="generator"><span class="nav-icon">✨</span><span>Study Generator</span></a>
+      <a class="nav-item" data-page="flashcards"><span class="nav-icon">🃏</span><span>Flashcards</span></a>
+      <a class="nav-item" data-page="quiz"><span class="nav-icon">🎯</span><span>Quiz</span></a>
+      <a class="nav-item" data-page="history"><span class="nav-icon">🕒</span><span>History</span></a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="motivational-card">
+        <div class="mot-stars">✦ ✦ ✦</div>
+        <div class="mot-text">Small Steps<br>Big Dreams 💜</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===== TOPBAR ===== -->
+  <div class="topbar-wrapper">
+    <header class="topbar">
+      <button class="hamburger" id="hamburger">☰</button>
+      <div class="topbar-search">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="globalSearch" placeholder="Search your study materials..." />
+      </div>
+      <div class="topbar-actions">
+        <button class="btn-icon-top" id="darkModeToggle" title="Toggle theme">☀️</button>
+        <button class="btn-icon-top" id="resetBtn" title="Reset data">🗑️</button>
+        <div class="user-menu-wrapper">
+          <button class="topbar-avatar" id="userMenuBtn" title="User profile">
+            <span id="userInitial">S</span>
+          </button>
+          <div class="user-dropdown" id="userDropdown">
+            <div class="user-dropdown-header">
+              <div class="user-dropdown-avatar" id="dropdownAvatar">S</div>
+              <div class="user-dropdown-info">
+                <div class="user-dropdown-name" id="dropdownName">Student</div>
+                <div class="user-dropdown-email" id="dropdownEmail">student@example.com</div>
+              </div>
+            </div>
+            <div class="user-dropdown-divider"></div>
+            <div class="user-dropdown-menu">
+              <button class="user-dropdown-item" id="profileBtn">
+                <span class="dropdown-icon">👤</span>
+                <span>My Profile</span>
+              </button>
+              <button class="user-dropdown-item" id="settingsBtn">
+                <span class="dropdown-icon">⚙️</span>
+                <span>Settings</span>
+              </button>
+            </div>
+            <div class="user-dropdown-divider"></div>
+            <button class="user-dropdown-item logout" id="logoutBtn">
+              <span class="dropdown-icon">🚪</span>
+              <span>Logout</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content" id="mainContent">
+
+      <!-- ===== DASHBOARD ===== -->
+      <section class="page active" id="page-dashboard">
+        <div class="dash-layout">
+          <div class="dash-main">
+
+            <div class="welcome-block">
+              <div class="welcome-text">
+                <h1>Welcome back, <span class="name-highlight">Student!</span> 😊</h1>
+                <p>Your AI-powered study companion. Let's make learning easier, faster and more fun!</p>
+              </div>
+              <div class="welcome-mascot">🤖</div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+              <div class="stat-card c1">
+                <div class="stat-icon-wrap">📚</div>
+                <div class="stat-info">
+                  <div class="stat-value" id="stat-sessions">0</div>
+                  <div class="stat-label">Study Sessions</div>
+                  <div class="stat-sub">Keep going! 💪</div>
+                </div>
+              </div>
+              <div class="stat-card c2">
+                <div class="stat-icon-wrap">🃏</div>
+                <div class="stat-info">
+                  <div class="stat-value" id="stat-flashcards">0</div>
+                  <div class="stat-label">Flashcards Saved</div>
+                  <div class="stat-sub">Small cards, big progress!</div>
+                </div>
+              </div>
+              <div class="stat-card c3">
+                <div class="stat-icon-wrap">🎯</div>
+                <div class="stat-info">
+                  <div class="stat-value" id="stat-quizzes">0</div>
+                  <div class="stat-label">Quizzes Taken</div>
+                  <div class="stat-sub">Time to test your knowledge!</div>
+                </div>
+              </div>
+              <div class="stat-card c4">
+                <div class="stat-icon-wrap">⭐</div>
+                <div class="stat-info">
+                  <div class="stat-value" id="stat-avg-score">—</div>
+                  <div class="stat-label">Avg Quiz Score</div>
+                  <div class="stat-sub">You'll get there! 💪</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Cards -->
+            <div class="action-grid">
+              <button class="action-card ac1" data-page="generator">
+                <div class="ac-icon">✨</div>
+                <div class="ac-info">
+                  <div class="ac-title">New Study Session</div>
+                  <div class="ac-desc">Paste text or upload a file</div>
+                </div>
+                <span class="ac-arrow">→</span>
+              </button>
+              <button class="action-card ac2" data-page="flashcards">
+                <div class="ac-icon">🃏</div>
+                <div class="ac-info">
+                  <div class="ac-title">Review Flashcards</div>
+                  <div class="ac-desc">Flip through saved cards</div>
+                </div>
+                <span class="ac-arrow">→</span>
+              </button>
+              <button class="action-card ac3" data-page="quiz">
+                <div class="ac-icon">🎯</div>
+                <div class="ac-info">
+                  <div class="ac-title">Take a Quiz</div>
+                  <div class="ac-desc">Test your knowledge</div>
+                </div>
+                <span class="ac-arrow">→</span>
+              </button>
+            </div>
+
+            <!-- Recent Sessions -->
+            <div class="recent-block">
+              <div class="recent-header">
+                <h2>🕒 Recent Sessions</h2>
+                <a class="view-all" data-page="history">View All →</a>
+              </div>
+              <div id="recentSessions" class="recent-list">
+                <p class="empty-msg">No sessions yet. Start a study session!</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Panel -->
+          <div class="dash-side">
+            <div class="progress-card">
+              <h3>Your Study Progress</h3>
+              <div class="progress-circle-wrap">
+                <svg class="progress-ring" viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="38" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="8"/>
+                  <circle cx="50" cy="50" r="38" fill="none" stroke="url(#pg)" stroke-width="8"
+                    stroke-dasharray="239" stroke-dashoffset="239"
+                    id="progressRing" stroke-linecap="round" transform="rotate(-90 50 50)"/>
+                  <defs>
+                    <linearGradient id="pg" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#6c63ff"/>
+                      <stop offset="100%" stop-color="#a78bfa"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <div class="progress-text" id="progressText">0%</div>
+              </div>
+              <div class="progress-legend">
+                <div class="legend-item"><span class="leg-dot" style="background:#6c63ff"></span>Notes <span id="leg-notes">0%</span></div>
+                <div class="legend-item"><span class="leg-dot" style="background:#f093fb"></span>Flashcards <span id="leg-flash">0%</span></div>
+                <div class="legend-item"><span class="leg-dot" style="background:#4facfe"></span>Quiz <span id="leg-quiz">0%</span></div>
+              </div>
+              <div class="progress-quote">"Progress, not perfection." 💜</div>
+            </div>
+
+            <div class="inspire-card">
+              <div class="inspire-bg">🌄</div>
+              <div class="inspire-text">Good<br>Things Take<br>Time 🤍</div>
+              <button class="btn-start-learning" data-page="generator">Start Learning →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== STUDY GENERATOR ===== -->
+      <section class="page" id="page-generator">
+        <div class="page-header">
+          <h1>✨ Study Generator</h1>
+          <p class="subtitle">Paste your text or upload a file to generate AI study materials.</p>
+        </div>
+        <div class="input-card">
+          <div class="input-tabs">
+            <button class="tab-btn active" data-tab="paste">📋 Paste Text</button>
+            <button class="tab-btn" data-tab="upload">📎 Upload File</button>
+          </div>
+          <div class="tab-panel active" id="tab-paste">
+            <textarea id="studyText" placeholder="Paste your study material here... (lecture notes, textbook excerpts, articles)" rows="10"></textarea>
+          </div>
+          <div class="tab-panel" id="tab-upload">
+            <div class="upload-zone" id="uploadZone">
+              <div class="upload-icon">📄</div>
+              <p>Drop a file here: <strong>.txt</strong>, <strong>.pdf</strong>, <strong>.pptx</strong>, or <strong>.docx</strong></p>
+              <p class="upload-sub">or click to browse</p>
+              <input type="file" id="fileInput" accept=".txt,.pdf,.pptx,.ppt,.docx,.doc" hidden />
+              <p class="upload-filename" id="uploadFilename"></p>
+            </div>
+          </div>
+          <div class="generate-options">
+            <label class="checkbox-label"><input type="checkbox" id="opt-notes" checked /> 📋 Structured Notes</label>
+            <label class="checkbox-label"><input type="checkbox" id="opt-keywords" checked /> 🔑 Keywords</label>
+            <label class="checkbox-label"><input type="checkbox" id="opt-shortanswer" checked /> 💬 Short-Answer Q&A</label>
+            <label class="checkbox-label"><input type="checkbox" id="opt-explain" checked /> 💡 Simple Explanations</label>
+            <label class="checkbox-label"><input type="checkbox" id="opt-difficulty" checked /> 📊 Difficulty Levels</label>
+          </div>
+          <button class="btn-generate" id="generateBtn">
+            <span id="generateBtnText">🚀 Generate Study Materials</span>
+            <span id="generateSpinner" class="spinner hidden"></span>
+          </button>
+        </div>
+
+        <div id="resultsContainer" class="results-container hidden">
+          <div class="results-toolbar">
+            <input type="text" id="searchInput" placeholder="🔍 Search results..." class="search-input" />
+            <button class="btn-secondary" id="downloadNotesBtn">⬇️ Download Notes</button>
+          </div>
+          <div class="result-section" id="section-notes">
+            <div class="result-section-header"><h2>📋 Structured Notes</h2></div>
+            <div class="result-content" id="notesContent"></div>
+          </div>
+          <div class="result-section" id="section-keywords">
+            <div class="result-section-header"><h2>🔑 Important Keywords</h2></div>
+            <div class="keywords-list" id="keywordsContent"></div>
+          </div>
+          <div class="result-section" id="section-explain">
+            <div class="result-section-header"><h2>💡 Topic Explanations &amp; Difficulty</h2></div>
+            <div id="explainContent"></div>
+          </div>
+          <div class="result-section" id="section-shortanswer">
+            <div class="result-section-header"><h2>💬 Short-Answer Questions</h2></div>
+            <div id="shortAnswerContent"></div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ===== FLASHCARDS ===== -->
+      <section class="page" id="page-flashcards">
+        <div class="page-header">
+          <h1>🃏 Flashcards</h1>
+          <p class="subtitle">Flip through your saved flashcards.</p>
+        </div>
+        <div class="flashcards-toolbar">
+          <input type="text" id="flashcardSearch" placeholder="🔍 Search flashcards..." class="search-input" />
+          <button class="btn-secondary" id="downloadFlashcardsDeckBtn">⬇️ Download Deck</button>
+        </div>
+        <div id="flashcardDeck" class="flashcard-deck">
+          <p class="empty-msg">No flashcards saved yet.</p>
+        </div>
+        <div class="flashcard-nav hidden" id="flashcardNav">
+          <button class="btn-secondary" id="prevCard">← Prev</button>
+          <span id="cardCounter" class="card-counter">1 / 1</span>
+          <button class="btn-secondary" id="nextCard">Next →</button>
+        </div>
+      </section>
+
+      <!-- ===== QUIZ ===== -->
+      <section class="page" id="page-quiz">
+        <div class="page-header">
+          <h1>🎯 Quiz</h1>
+          <p class="subtitle">Test your knowledge with MCQ questions.</p>
+        </div>
+        <div id="quizIntro" class="quiz-intro">
+          <div class="quiz-intro-icon">🎯</div>
+          <p>No quiz loaded. Generate MCQ questions first from the Study Generator.</p>
+          <button class="btn-primary" data-page="generator">Go to Generator</button>
+        </div>
+        <div id="quizContainer" class="quiz-container hidden">
+          <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quizProgressFill"></div></div>
+          <div class="quiz-status">
+            <span id="quizQNum">Question 1 / 10</span>
+            <span id="quizScore">Score: 0</span>
+          </div>
+          <div class="quiz-question-card">
+            <div class="quiz-question" id="quizQuestion"></div>
+            <div class="quiz-options" id="quizOptions"></div>
+          </div>
+          <div class="quiz-controls">
+            <button class="btn-secondary" id="quizRestartBtn">🔄 Restart</button>
+            <button class="btn-primary hidden" id="quizNextBtn">Next →</button>
+          </div>
+        </div>
+        <div id="quizResult" class="quiz-result hidden">
+          <div class="quiz-result-icon">🎉</div>
+          <h2>Quiz Complete!</h2>
+          <div class="quiz-final-score" id="quizFinalScore"></div>
+          <div class="quiz-result-msg" id="quizResultMsg"></div>
+          <button class="btn-primary" id="quizRetryBtn">🔄 Retry Quiz</button>
+        </div>
+      </section>
+
+      <!-- ===== HISTORY ===== -->
+      <section class="page" id="page-history">
+        <div class="page-header">
+          <h1>🕒 History</h1>
+          <p class="subtitle">All your past study sessions.</p>
+        </div>
+        <div id="historyList" class="history-list">
+          <p class="empty-msg">No history yet.</p>
+        </div>
+      </section>
+
+      <!-- ===== MY PROFILE ===== -->
+      <section class="page" id="page-profile">
+        <div class="page-header">
+          <h1>👤 My Profile</h1>
+          <p class="subtitle">View and manage your account information.</p>
+        </div>
+        
+        <div class="profile-container">
+          <!-- Profile Header Card -->
+          <div class="profile-header-card">
+            <div class="profile-avatar-large" id="profileAvatarLarge">S</div>
+            <div class="profile-header-info">
+              <h2 id="profileFullName">Student</h2>
+              <p id="profileEmail">student@example.com</p>
+              <span class="profile-badge">Active Member</span>
+            </div>
+          </div>
+
+          <!-- Profile Details Grid -->
+          <div class="profile-grid">
+            <!-- Personal Information -->
+            <div class="profile-card">
+              <div class="profile-card-header">
+                <h3>📋 Personal Information</h3>
+                <button class="btn-edit" id="editProfileBtn">✏️ Edit</button>
+              </div>
+              <div class="profile-info-grid">
+                <div class="profile-info-item">
+                  <label>Full Name</label>
+                  <input type="text" id="profileNameInput" class="profile-input" readonly />
+                </div>
+                <div class="profile-info-item">
+                  <label>Email Address</label>
+                  <input type="email" id="profileEmailInput" class="profile-input" readonly />
+                </div>
+                <div class="profile-info-item">
+                  <label>Member Since</label>
+                  <input type="text" id="profileMemberSince" class="profile-input" value="September 2026" readonly />
+                </div>
+                <div class="profile-info-item">
+                  <label>Account Status</label>
+                  <span class="status-badge status-active">✓ Active</span>
+                </div>
+              </div>
+              <div class="profile-actions hidden" id="profileEditActions">
+                <button class="btn-primary" id="saveProfileBtn">💾 Save Changes</button>
+                <button class="btn-secondary" id="cancelProfileBtn">✖ Cancel</button>
+              </div>
+            </div>
+
+            <!-- Study Statistics -->
+            <div class="profile-card">
+              <div class="profile-card-header">
+                <h3>📊 Study Statistics</h3>
+              </div>
+              <div class="profile-stats-grid">
+                <div class="profile-stat-item">
+                  <div class="profile-stat-icon">📚</div>
+                  <div class="profile-stat-value" id="profileStatSessions">0</div>
+                  <div class="profile-stat-label">Study Sessions</div>
+                </div>
+                <div class="profile-stat-item">
+                  <div class="profile-stat-icon">🃏</div>
+                  <div class="profile-stat-value" id="profileStatFlashcards">0</div>
+                  <div class="profile-stat-label">Flashcards Created</div>
+                </div>
+                <div class="profile-stat-item">
+                  <div class="profile-stat-icon">🎯</div>
+                  <div class="profile-stat-value" id="profileStatQuizzes">0</div>
+                  <div class="profile-stat-label">Quizzes Taken</div>
+                </div>
+                <div class="profile-stat-item">
+                  <div class="profile-stat-icon">⭐</div>
+                  <div class="profile-stat-value" id="profileStatAvgScore">—</div>
+                  <div class="profile-stat-label">Avg Quiz Score</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="profile-card">
+              <div class="profile-card-header">
+                <h3>⚡ Quick Actions</h3>
+              </div>
+              <div class="profile-quick-actions">
+                <button class="profile-action-btn" id="changePasswordBtn">
+                  <span>🔒</span>
+                  <div>
+                    <strong>Change Password</strong>
+                    <small>Update your password</small>
+                  </div>
+                </button>
+                <button class="profile-action-btn" id="exportDataBtn">
+                  <span>⬇️</span>
+                  <div>
+                    <strong>Export Data</strong>
+                    <small>Download all your study materials</small>
+                  </div>
+                </button>
+                <button class="profile-action-btn" id="deleteAccountBtn">
+                  <span>🗑️</span>
+                  <div>
+                    <strong>Delete Account</strong>
+                    <small>Permanently delete your account</small>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SETTINGS ===== -->
+      <section class="page" id="page-settings">
+        <div class="page-header">
+          <h1>⚙️ Settings</h1>
+          <p class="subtitle">Customize your StudyMate AI experience.</p>
+        </div>
+
+        <div class="settings-container">
+          <!-- Appearance Settings -->
+          <div class="settings-card">
+            <div class="settings-card-header">
+              <h3>🎨 Appearance</h3>
+              <p>Customize how StudyMate looks</p>
+            </div>
+            <div class="settings-options">
+              <div class="setting-item">
+                <div class="setting-info">
+                  <strong>Theme Mode</strong>
+                  <small>Choose your preferred color scheme</small>
+                </div>
+                <select class="setting-select" id="themeSetting">
+                  <option value="dark">🌙 Dark Mode</option>
+                  <option value="light">☀️ Light Mode</option>
+                  <option value="auto">🔄 Auto (System)</option>
+                </select>
+              </div>
+              <div class="setting-item">
+                <div class="setting-info">
+                  <strong>Font Size</strong>
+                  <small>Adjust text size for better readability</small>
+                </div>
+                <select class="setting-select" id="fontSizeSetting">
+                  <option value="small">Small</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="large">Large</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Study Preferences -->
+          <div class="settings-card">
+            <div class="settings-card-header">
+              <h3>📚 Study Preferences</h3>
+              <p>Configure your study experience</p>
+            </div>
+            <div class="settings-options">
+              <div class="setting-item">
+                <div class="setting-info">
+                  <strong>Auto-Save Flashcards</strong>
+                  <small>Automatically save generated flashcards</small>
+                </div>
+                <label class="setting-toggle">
+                  <input type="checkbox" id="autoSaveFlashcards" checked />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div class="setting-item">
+                <div class="setting-info">
+                  <strong>Default Study Options</strong>
+                  <small>What to generate by default</small>
+                </div>
+                <div class="setting-checkboxes">
+                  <label><input type="checkbox" id="defaultNotes" checked /> Notes</label>
+                  <label><input type="checkbox" id="defaultFlashcards" checked /> Flashcards</label>
+                  <label><input type="checkbox" id="defaultMCQ" checked /> MCQ</label>
+                </div>
+              </div>
+              <div class="setting-item">
+                <div class="setting-info">
+                  <strong>Quiz Difficulty</strong>
+                  <small>Default difficulty level for quizzes</small>
+                </div>
+                <select class="setting-select" id="quizDifficulty">
+                  <option value="easy">Easy</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="hard">Hard</option>
+                  <option value="mixed">Mixed</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Notifications -->
+          <div class="settings-card">
+            <div class="settings-card-header">
+              <h3>🔔 Notifications</h3>
+              <p>Manage your notification preferences</p>
+            </div>
+            <div class="settings-options">
+              <div class="setting-item">
+                <div class="setting-info">
+                  <strong>Study Reminders</strong>
+                  <small>Get reminded to study regularly</small>
+                </div>
+                <label class="setting-toggle">
+                  <input type="checkbox" id="studyReminders" />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div class="setting-item">
+                <div class="setting-info">
+                  <strong>Achievement Notifications</strong>
+                  <small>Celebrate your milestones</small>
+                </div>
+                <label class="setting-toggle">
+                  <input type="checkbox" id="achievementNotifs" checked />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Data & Privacy -->
+          <div class="settings-card">
+            <div class="settings-card-header">
+              <h3>🔒 Data & Privacy</h3>
+              <p>Control your data and privacy settings</p>
+            </div>
+            <div class="settings-options">
+              <div class="setting-item">
+                <div class="setting-info">
+                  <strong>Save History</strong>
+                  <small>Keep track of your study sessions</small>
+                </div>
+                <label class="setting-toggle">
+                  <input type="checkbox" id="saveHistory" checked />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div class="setting-item">
+                <div class="setting-info">
+                  <strong>Clear All Data</strong>
+                  <small>Remove all saved study materials</small>
+                </div>
+                <button class="btn-danger" id="clearAllDataBtn">🗑️ Clear All Data</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Save Settings -->
+          <div class="settings-actions">
+            <button class="btn-primary" id="saveSettingsBtn">💾 Save All Settings</button>
+            <button class="btn-secondary" id="resetSettingsBtn">🔄 Reset to Defaults</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="sidebar-overlay hidden" id="sidebarOverlay"></div>
+  <div class="toast hidden" id="toast"></div>
+
+  <!-- Change Password Modal -->
+  <div class="modal-overlay hidden" id="changePasswordModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>🔒 Change Password</h3>
+        <button class="modal-close" id="closeChangePasswordModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Current Password</label>
+          <input type="password" id="cpCurrentPassword" class="profile-input" placeholder="Enter current password" />
+        </div>
+        <div class="form-group" style="margin-top:12px">
+          <label>New Password</label>
+          <input type="password" id="cpNewPassword" class="profile-input" placeholder="At least 8 characters" />
+        </div>
+        <div class="form-group" style="margin-top:12px">
+          <label>Confirm New Password</label>
+          <input type="password" id="cpConfirmPassword" class="profile-input" placeholder="Repeat new password" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="cancelChangePassword">Cancel</button>
+        <button class="btn-primary" id="submitChangePassword">Update Password</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="public/js/api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
