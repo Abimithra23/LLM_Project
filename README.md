@@ -111,12 +111,8 @@ Open `frontend/index.html` in your browser or use VS Code Live Server.
 
 ## 👩‍💻 Developer
 
-**Janani K**
+**Abimithra R**
 
-- GitHub: [@Janani3702-kp](https://github.com/Janani3702-kp)
-- LinkedIn: [janani-k](https://www.linkedin.com/in/janani-k/)
-
----
 
 ⭐ If you find this project interesting, consider giving it a star!
 
